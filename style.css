@@ -1,0 +1,112 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  animation: bgMove 8s infinite alternate;
+}
+
+/* Background animation */
+@keyframes bgMove {
+  0% { background: linear-gradient(135deg, #667eea, #764ba2); }
+  50% { background: linear-gradient(135deg, #ff6a00, #ee0979); }
+  100% { background: linear-gradient(135deg, #36d1dc, #5b86e5); }
+}
+
+.chat-container {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  animation: popIn 0.8s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.chat-header {
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  color: white;
+  padding: 14px;
+  font-size: 20px;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #fff, 0 0 10px #ff6a00; }
+  to { text-shadow: 0 0 20px #fff, 0 0 30px #ee0979; }
+}
+
+.chat-box {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f5f7fa;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 15px;
+  max-width: 75%;
+  animation: fadeIn 0.4s ease-in;
+}
+
+.user {
+  background: linear-gradient(45deg, #36d1dc, #5b86e5);
+  color: white;
+  margin-left: auto;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.bot {
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  color: white;
+  margin-right: auto;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.chat-input button {
+  padding: 12px 18px;
+  background: linear-gradient(45deg, #36d1dc, #5b86e5);
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s;
+  font-weight: bold;
+}
+
+.chat-input button:hover {
+  transform: scale(1.1);
+}
+
+/* Fade-in messages */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
